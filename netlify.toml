@@ -1,0 +1,30 @@
+# Netlify configuration for the Gruppe 6 site.
+# Docs: https://docs.netlify.com/configure-builds/file-based-configuration/
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Pin the Node version so the Netlify build matches local builds.
+  NODE_VERSION = "22"
+
+# The SPA fallback rule lives in public/_redirects (Vite copies it into dist/).
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Basic hardening for a static site
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    # Keep this temporary academic site out of search engines
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  # Vite puts a content hash in every file name under /assets/,
+  # so these files can be cached for a year safely.
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

@@ -1,0 +1,4 @@
+# SPA fallback: the app uses BrowserRouter, so routes like /nosotros and
+# /servicios only exist inside React. Serve index.html for any path that is
+# not a real file, with status 200 (a rewrite, not a redirect).
+/*    /index.html    200
