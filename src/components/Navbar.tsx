@@ -8,6 +8,7 @@ const links = [
   { to: '/', label: 'Inicio' },
   { to: '/nosotros', label: 'Nosotros' },
   { to: '/servicios', label: 'Servicios' },
+  { to: '/proyectos', label: 'Proyectos' },
 ]
 
 export default function Navbar() {

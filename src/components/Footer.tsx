@@ -15,6 +15,7 @@ export default function Footer() {
             <li><Link className="hover:text-brand-light" to="/">Inicio</Link></li>
             <li><Link className="hover:text-brand-light" to="/nosotros">Nosotros</Link></li>
             <li><Link className="hover:text-brand-light" to="/servicios">Servicios</Link></li>
+            <li><Link className="hover:text-brand-light" to="/proyectos">Proyectos</Link></li>
           </ul>
         </nav>
         <p className="text-sm text-gray-400">

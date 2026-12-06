@@ -6,6 +6,7 @@ import Footer from './components/Footer'
 const Home = lazy(() => import('./pages/Home'))
 const About = lazy(() => import('./pages/About'))
 const Services = lazy(() => import('./pages/Services'))
+const Projects = lazy(() => import('./pages/Projects'))
 
 export default function App() {
   const location = useLocation()
@@ -39,6 +40,7 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/nosotros" element={<About />} />
             <Route path="/servicios" element={<Services />} />
+            <Route path="/proyectos" element={<Projects />} />
             <Route path="*" element={<Home />} />
           </Routes>
           </Suspense>

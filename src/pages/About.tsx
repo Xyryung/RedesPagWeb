@@ -1,11 +1,35 @@
 import { useRef, useState } from 'react'
-import { motion, useScroll, useSpring } from 'framer-motion'
+import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
 import { Target, Eye, Award, Globe2, Lightbulb, BadgeCheck, Wrench, Layers, Lock, Smile } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { Reveal, SectionTitle } from '../components/ui'
 import { mission, vision, objectives, process, resources, standards, team } from '../data/team'
 
 const objIcons: LucideIcon[] = [Award, Globe2, Lightbulb, BadgeCheck, Wrench, Layers, Lock, Smile]
+
+// Centro horizontal de la columna i (0, 1 o 2) en una grilla de 3 columnas con gap-4 (1rem).
+// Ancho de columna = (100% - 2 gaps) / 3, así que su centro es la mitad de eso más i columnas y gaps.
+const colCenter = (i: number) => `calc((100% - 2rem) / 6 + ${i} * ((100% - 2rem) / 3 + 1rem))`
+
+/** Líneas del organigrama: tronco, barra horizontal y una bajada por cada tarjeta de área. */
+function OrgConnector() {
+  const reduce = useReducedMotion()
+  const grow = (axis: 'scaleX' | 'scaleY', delay: number) => ({
+    initial: reduce ? false : { [axis]: 0 },
+    whileInView: { [axis]: 1 },
+    viewport: { once: true },
+    transition: { duration: 0.35, delay },
+  })
+  return (
+    <div className="relative hidden h-12 md:block" aria-hidden="true">
+      <motion.span className="absolute left-1/2 top-0 -ml-px h-6 w-0.5 origin-top bg-brand" {...grow('scaleY', 0)} />
+      <motion.span className="absolute top-6 -mt-px h-0.5 bg-brand" style={{ left: colCenter(0), right: colCenter(0) }} {...grow('scaleX', 0.3)} />
+      {[0, 1, 2].map((i) => (
+        <motion.span key={i} className="absolute top-6 -ml-px h-6 w-0.5 origin-top bg-brand" style={{ left: colCenter(i) }} {...grow('scaleY', 0.6)} />
+      ))}
+    </div>
+  )
+}
 
 function TeamCard({ p }: { p: (typeof team)[number] }) {
   const [flipped, setFlipped] = useState(false)
@@ -89,9 +113,7 @@ export default function About() {
           <SectionTitle eyebrow="Equipo" title="Quién hace qué" subtitle="Toca o pasa el cursor sobre cada tarjeta para ver sus responsabilidades." />
           <div className="mx-auto max-w-4xl">
             <div className="mx-auto w-full max-w-xs"><TeamCard p={mgmt} /></div>
-            <svg viewBox="0 0 400 50" className="hidden w-full md:block" preserveAspectRatio="none" aria-hidden="true">
-              <motion.path d="M200 0 V25 M66 25 H334 M66 25 V50 M200 25 V50 M334 25 V50" stroke="#007A1F" strokeWidth="2" fill="none" initial={{ pathLength: 0 } as never} whileInView={{ pathLength: 1 } as never} viewport={{ once: true }} transition={{ duration: 1.2 }} vectorEffect="non-scaling-stroke" />
-            </svg>
+            <OrgConnector />
             <div className="mt-6 grid gap-4 md:mt-0 md:grid-cols-3">
               {areas.map((p) => <TeamCard key={p.name} p={p} />)}
             </div>

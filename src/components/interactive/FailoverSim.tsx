@@ -59,7 +59,7 @@ export default function FailoverSim() {
   const box = (k: Key, cx: number, y: number, w: number, label: string) => (
     <g>
       <rect x={cx - w / 2} y={y} width={w} height={34} rx={8} fill="#fff" stroke={colorOf(k)} strokeWidth={up(k) ? 2 : 3} />
-      <text x={cx} y={y + 21} textAnchor="middle" fontSize="12" fontWeight={600} fontFamily="Inter" fill={colorOf(k)}>{label}{up(k) ? '' : ' ✕'}</text>
+      <text x={cx} y={y + 21} textAnchor="middle" fontSize="12" fontWeight={600} fontFamily="Inter, sans-serif" fill={colorOf(k)}>{label}{up(k) ? '' : ' ✕'}</text>
     </g>
   )
 
@@ -78,8 +78,8 @@ export default function FailoverSim() {
       </div>
 
       <svg viewBox="0 0 700 400" className="w-full rounded-lg bg-gray-50" role="img" aria-label="Diagrama de topología con borde, core y acceso">
-        <text x="12" y="18" fontSize="10" fill="#6B7280" fontFamily="JetBrains Mono">BORDE</text>
-        <text x="12" y="118" fontSize="10" fill="#6B7280" fontFamily="JetBrains Mono">CORE</text>
+        <text x="12" y="18" fontSize="10" fill="#6B7280" fontFamily="JetBrains Mono, monospace">BORDE</text>
+        <text x="12" y="118" fontSize="10" fill="#6B7280" fontFamily="JetBrains Mono, monospace">CORE</text>
         {/* ISP -> FW */}
         {line(X.A, 74, X.A, 100, isp === 'A' && fw === 'A', true, 'a')}
         {line(X.B, 74, X.B, 100, isp === 'B' && fw === 'B', true, 'b')}
@@ -92,17 +92,17 @@ export default function FailoverSim() {
         {line(X.B, 134, X.A, 176, fw === 'B' && core === 1, true, 'h')}
         {/* SVL */}
         <line x1={X.A + 55} y1={193} x2={X.B - 55} y2={193} stroke={up('core1') && up('core2') ? '#007A1F' : '#D1D5DB'} strokeWidth="3" />
-        <text x="350" y="186" textAnchor="middle" fontSize="10" fontFamily="JetBrains Mono" fill="#6B7280">StackWise Virtual</text>
+        <text x="350" y="186" textAnchor="middle" fontSize="10" fontFamily="JetBrains Mono, monospace" fill="#6B7280">StackWise Virtual</text>
         {/* Servidores */}
         <rect x="290" y="204" width="120" height="30" rx="6" fill="#fff" stroke="#9CA3AF" />
-        <text x="350" y="223" textAnchor="middle" fontSize="11" fontFamily="Inter" fill="#0F1412">Servidores</text>
+        <text x="350" y="223" textAnchor="middle" fontSize="11" fontFamily="Inter, sans-serif" fill="#0F1412">Servidores</text>
         <line x1="290" y1="219" x2={X.A + 55} y2="205" stroke="#9CA3AF" />
         <line x1="410" y1="219" x2={X.B - 55} y2="205" stroke="#9CA3AF" />
         {/* core -> IDF */}
         {idfs.map((f) => line(X.A, 210, f.x, 300, r1, true, `r1-${f.x}`))}
         {idfs.map((f) => line(X.B, 210, f.x, 300, r2, true, `r2-${f.x}`))}
-        <text x="60" y="262" fontSize="10" fontFamily="JetBrains Mono" fill={up('route1') ? '#06B6D4' : '#DC2626'}>Ruta 1 · Shaft A</text>
-        <text x="560" y="262" textAnchor="end" fontSize="10" fontFamily="JetBrains Mono" fill={up('route2') ? '#06B6D4' : '#DC2626'}>Ruta 2 · Shaft B</text>
+        <text x="60" y="262" fontSize="10" fontFamily="JetBrains Mono, monospace" fill={up('route1') ? '#06B6D4' : '#DC2626'}>Ruta 1 · Shaft A</text>
+        <text x="560" y="262" textAnchor="end" fontSize="10" fontFamily="JetBrains Mono, monospace" fill={up('route2') ? '#06B6D4' : '#DC2626'}>Ruta 2 · Shaft B</text>
         {/* nodos */}
         {box('ispA', X.A, 40, 110, 'ISP A · 1 Gb/s')}
         {box('ispB', X.B, 40, 120, 'ISP B · 500 Mb/s')}
@@ -113,7 +113,7 @@ export default function FailoverSim() {
         {idfs.map((f) => (
           <g key={f.label}>
             <rect x={f.x - 65} y={300} width={130} height={34} rx={8} fill="#fff" stroke={floorsOk ? '#16A34A' : '#DC2626'} strokeWidth="2" />
-            <text x={f.x} y={321} textAnchor="middle" fontSize="12" fontFamily="Inter" fill="#0F1412">{f.label}</text>
+            <text x={f.x} y={321} textAnchor="middle" fontSize="12" fontFamily="Inter, sans-serif" fill="#0F1412">{f.label}</text>
           </g>
         ))}
         {/* ruta 1 / ruta 2 caídas dibujadas en rojo */}

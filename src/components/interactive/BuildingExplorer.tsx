@@ -57,14 +57,14 @@ export default function BuildingExplorer() {
                 onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSel(l.id) } }}
               >
                 <rect x={BX} y={y} width={BW} height={ROW - 2} rx={4} fill={fill(l.kind, active)} stroke={active ? '#007A1F' : '#D1D5DB'} />
-                <text x={BX + BW / 2} y={y + ROW / 2 + 3} textAnchor="middle" fontSize="11" fontFamily="Inter" fill={active ? '#fff' : '#0F1412'}>{l.name}</text>
+                <text x={BX + BW / 2} y={y + ROW / 2 + 3} textAnchor="middle" fontSize="11" fontFamily="Inter, sans-serif" fill={active ? '#fff' : '#0F1412'}>{l.name}</text>
               </g>
             )
           })}
           <line x1={SHAFT_A} y1={TOP} x2={SHAFT_A} y2={H - TOP} stroke="#9CA3AF" strokeWidth="6" strokeLinecap="round" opacity="0.5" />
           <line x1={SHAFT_B} y1={TOP} x2={SHAFT_B} y2={H - TOP} stroke="#9CA3AF" strokeWidth="6" strokeLinecap="round" opacity="0.5" />
-          <text x={SHAFT_A} y={H - 2} textAnchor="middle" fontSize="9" fontFamily="JetBrains Mono" fill="#6B7280">Shaft A (N)</text>
-          <text x={SHAFT_B} y={H - 2} textAnchor="middle" fontSize="9" fontFamily="JetBrains Mono" fill="#6B7280">Shaft B (S)</text>
+          <text x={SHAFT_A} y={H - 2} textAnchor="middle" fontSize="9" fontFamily="JetBrains Mono, monospace" fill="#6B7280">Shaft A (N)</text>
+          <text x={SHAFT_B} y={H - 2} textAnchor="middle" fontSize="9" fontFamily="JetBrains Mono, monospace" fill="#6B7280">Shaft B (S)</text>
           {backbone && (
             <g aria-hidden="true">
               <motion.line x1={SHAFT_A} x2={SHAFT_A} y1={mdfY} y2={TOP + ROW / 2} stroke="#06B6D4" strokeWidth="3" initial={{ pathLength: 0 } as never} animate={{ pathLength: 1 } as never} transition={{ duration: 1 }} />
