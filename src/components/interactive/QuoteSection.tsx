@@ -92,7 +92,7 @@ export default function QuoteSection() {
           <>
             <p className="mt-2 font-display text-4xl font-bold">≈ USD {fmt(estimate)}</p>
             <p className="mt-1 text-sm text-gray-300">{points} salidas × USD {REF_PRICE_PER_OUTLET.toFixed(2)}</p>
-            <p className="mt-4 text-sm text-gray-300">Instalación: ≈ {days} días de trabajo con 4 cuadrillas de 3 técnicos (≈ 14 puntos por día).</p>
+            <p className="mt-4 text-sm text-gray-300">Instalación: ≈ {days} días de trabajo con 3 cuadrillas de 3 técnicos (≈ 14 puntos por día).</p>
           </>
         ) : (
           <p className="mt-2 text-gray-300">Este tipo de proyecto se cotiza después del levantamiento técnico.</p>

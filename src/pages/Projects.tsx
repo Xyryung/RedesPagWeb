@@ -1,25 +1,8 @@
 import { Link } from 'react-router-dom'
-import { CalendarDays, CheckCircle2, Clock, MapPin, Quote, Star } from 'lucide-react'
+import { CalendarDays, CheckCircle2, Clock, Info, MapPin } from 'lucide-react'
 import { Counter, Reveal, SectionTitle } from '../components/ui'
-import { avgRating, projects, totalOutlets } from '../data/projects'
+import { projects, totalOutlets } from '../data/projects'
 import type { Project } from '../data/projects'
-
-/** Cinco estrellas con relleno proporcional a la calificación (por ejemplo 4.7 de 5). */
-function Stars({ rating }: { rating: number }) {
-  const row = (filled: boolean) => (
-    <span className="flex w-max gap-0.5">
-      {Array.from({ length: 5 }, (_, i) => (
-        <Star key={i} className={`h-5 w-5 shrink-0 ${filled ? 'fill-amber-400 text-amber-400' : 'text-gray-300'}`} aria-hidden="true" />
-      ))}
-    </span>
-  )
-  return (
-    <span className="relative inline-block" role="img" aria-label={`${rating} de 5 estrellas`}>
-      {row(false)}
-      <span className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${(rating / 5) * 100}%` }}>{row(true)}</span>
-    </span>
-  )
-}
 
 function ProjectCase({ p, flip }: { p: Project; flip: boolean }) {
   return (
@@ -59,19 +42,6 @@ function ProjectCase({ p, flip }: { p: Project; flip: boolean }) {
             <li key={s.id}><Link to={`/servicios#${s.id}`} className="tag !text-sm transition hover:bg-brand hover:text-white">{s.label}</Link></li>
           ))}
         </ul>
-
-        <figure className="mt-6 rounded-2xl border-l-4 border-brand bg-gray-50 p-5">
-          <div className="flex items-center gap-3">
-            <Stars rating={p.rating} />
-            <span className="text-sm font-semibold">{p.rating.toFixed(1)} / 5</span>
-            <span className="text-xs text-muted">satisfacción del cliente</span>
-          </div>
-          <blockquote className="mt-3 flex gap-2">
-            <Quote className="h-5 w-5 shrink-0 rotate-180 text-brand-light" aria-hidden="true" />
-            <p className="italic">{p.quote}</p>
-          </blockquote>
-          <figcaption className="mt-3 text-sm"><span className="font-semibold">{p.author}</span><span className="text-muted">, {p.authorRole}</span></figcaption>
-        </figure>
       </Reveal>
     </article>
   )
@@ -85,17 +55,23 @@ export default function Projects() {
           <p className="font-mono text-xs uppercase tracking-widest text-brand">Proyectos</p>
           <h1 className="mt-1 max-w-3xl text-4xl font-bold sm:text-5xl">Nuestro trabajo</h1>
           <p className="mt-4 max-w-2xl text-lg text-muted">
-            Redes que hoy funcionan en una clínica, un hotel, una bodega y un colegio. Esto es lo que hicimos en cada uno y lo que opinan sus responsables.
+            Ejemplos del tipo de redes que diseñamos para una clínica, un hotel, una bodega y un colegio.
           </p>
         </div>
       </section>
 
-      <section className="bg-ink py-12" aria-label="Cifras de los proyectos">
-        <div className="container-x grid grid-cols-2 gap-8 md:grid-cols-4">
-          <div><p className="font-display text-4xl font-bold text-brand-light"><Counter value={projects.length} /></p><p className="mt-1 text-sm text-gray-300">proyectos entregados</p></div>
+      <div className="container-x pt-8">
+        <div role="note" className="flex gap-3 rounded-xl border border-brand/30 bg-brand-soft p-4 text-sm">
+          <Info className="mt-0.5 h-5 w-5 shrink-0 text-brand" aria-hidden="true" />
+          <p><b>Casos ilustrativos.</b> Gruppe 6 es una empresa ficticia creada para un proyecto académico de la UTP. Estos casos muestran el tipo de trabajo que haría la empresa; no son clientes reales.</p>
+        </div>
+      </div>
+
+      <section className="bg-ink py-12 mt-8" aria-label="Cifras de los proyectos">
+        <div className="container-x grid grid-cols-2 gap-8 md:grid-cols-3">
+          <div><p className="font-display text-4xl font-bold text-brand-light"><Counter value={projects.length} /></p><p className="mt-1 text-sm text-gray-300">casos ilustrativos</p></div>
           <div><p className="font-display text-4xl font-bold text-brand-light"><Counter value={totalOutlets} /></p><p className="mt-1 text-sm text-gray-300">salidas de red instaladas</p></div>
           <div><p className="font-display text-4xl font-bold text-brand-light"><Counter value={100} suffix=" %" /></p><p className="mt-1 text-sm text-gray-300">de los enlaces certificados</p></div>
-          <div><p className="font-display text-4xl font-bold text-brand-light">{avgRating.toFixed(1)} / 5</p><p className="mt-1 text-sm text-gray-300">satisfacción promedio</p></div>
         </div>
       </section>
 

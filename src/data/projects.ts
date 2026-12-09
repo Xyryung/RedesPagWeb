@@ -22,10 +22,6 @@ export interface Project {
   outlets: number
   /** Ids de secciones de /servicios relacionadas con el proyecto. */
   services: { id: string; label: string }[]
-  rating: number
-  quote: string
-  author: string
-  authorRole: string
 }
 
 export const projects: Project[] = [
@@ -57,10 +53,6 @@ export const projects: Project[] = [
       { id: 'vlan', label: 'Redes separadas' },
       { id: 'cctv', label: 'Cámaras y acceso' },
     ],
-    rating: 5,
-    quote: 'Trabajaron de noche para que no cerráramos ni un día. Cuando llegó el proveedor del sistema clínico, cada punto estaba etiquetado y probado.',
-    author: 'Dra. Mariela Quintero',
-    authorRole: 'Directora administrativa',
   },
   {
     slug: 'hotel-marisal',
@@ -90,10 +82,6 @@ export const projects: Project[] = [
       { id: 'internet', label: 'Internet redundante' },
       { id: 'soporte', label: 'Soporte' },
     ],
-    rating: 4.8,
-    quote: 'Las quejas por el Wi-Fi eran lo más repetido en nuestras reseñas. Desde la instalación casi no las recibimos.',
-    author: 'Andrés Pitti',
-    authorRole: 'Gerente general',
   },
   {
     slug: 'distribuidora-tarvelo',
@@ -123,10 +111,6 @@ export const projects: Project[] = [
       { id: 'cctv', label: 'Cámaras' },
       { id: 'poe', label: 'Energía y respaldo' },
     ],
-    rating: 4.7,
-    quote: 'Antes los lectores se desconectaban en los pasillos del fondo. Ahora hacemos el inventario sin interrupciones.',
-    author: 'Ing. Rubén Castillo',
-    authorRole: 'Jefe de operaciones',
   },
   {
     slug: 'colegio-arboleda',
@@ -156,12 +140,7 @@ export const projects: Project[] = [
       { id: 'vlan', label: 'Redes separadas' },
       { id: 'documentacion', label: 'Documentación' },
     ],
-    rating: 4.9,
-    quote: 'Terminaron en las vacaciones, como prometieron. El primer día de clases los dos laboratorios funcionaron sin problemas.',
-    author: 'Prof. Elena Saldaña',
-    authorRole: 'Coordinadora de tecnología',
   },
 ]
 
 export const totalOutlets = projects.reduce((sum, p) => sum + p.outlets, 0)
-export const avgRating = Math.round((projects.reduce((sum, p) => sum + p.rating, 0) / projects.length) * 10) / 10

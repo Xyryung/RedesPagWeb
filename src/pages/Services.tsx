@@ -12,6 +12,7 @@ import { CctvChart, PoeChart } from '../components/interactive/Charts'
 import ComplianceMatrix from '../components/interactive/ComplianceMatrix'
 import LabelDecoder from '../components/interactive/LabelDecoder'
 import QuoteSection from '../components/interactive/QuoteSection'
+import SupportDetail from '../components/interactive/SupportDetail'
 import { isp, proposalIncludes, vlanServices } from '../data/services'
 
 interface Svc {
@@ -39,7 +40,7 @@ const services: Svc[] = [
     simple: "Llevamos un cable de red a cada escritorio, teléfono, cámara y equipo que lo necesite, desde un cuarto central ordenado. Es la base sobre la que funciona todo lo demás.",
     benefits: ["Un solo tipo de cable sirve para computadoras, teléfonos y cámaras.", "Cada punto queda probado, etiquetado y listo para las tecnologías que vengan.", "Mover un puesto de trabajo es cambiar un cable, no romper paredes."],
     desc: 'Datos, voz y video sobre una sola infraestructura certificada. La voz también va en Cat 6A (con adaptador RJ-11 donde haga falta), lista para migrar a VoIP sin recablear.',
-    brisas: '490 salidas (320 datos, 80 voz, 60 CCTV y acceso PoE, 8 lobby, 12 conferencias, 10 roof-top); 52 cajas de cable Cat 6A interior y 2 de exterior; 515 jacks; 43 patch panels; ningún enlace pasa de 50.5 m (límite normativo 90 m).',
+    brisas: '490 salidas (320 datos, 80 voz, 60 CCTV y acceso PoE, 8 lobby, 12 conferencias, 10 roof-top); 52 cajas de cable Cat 6A interior y 2 de exterior; 1,030 jacks (lado de salida y lado de panel); 43 patch panels; ningún enlace pasa de 50.5 m (límite normativo 90 m).',
     items: ['Salidas Cat 6A certificadas', 'Patch panels y jacks', 'Etiquetado en ambos extremos'],
     extra: (
       <>
@@ -61,12 +62,15 @@ const services: Svc[] = [
     benefits: ["Un firewall protege la red de ataques que vienen de Internet.", "Si un equipo central falla, su pareja toma el control.", "En el detalle técnico puedes simular fallas y ver cómo responde la red."],
     desc: 'Topología jerárquica de núcleo colapsado: borde, core y acceso.',
     brisas: (
+      <>
+        <p className="mb-2 italic">Especificación de referencia: en esta oferta, los equipos activos los suministra el cliente.</p>
       <ul className="list-disc space-y-1 pl-5">
         <li><b>Borde:</b> 2 firewalls Fortinet FortiGate 200F en alta disponibilidad, NAT, SD-WAN, IPS y VPN.</li>
         <li><b>Core:</b> 2 Cisco Catalyst C9500-48Y4C en StackWise Virtual (un solo switch lógico, sin HSRP/VRRP).</li>
         <li><b>Acceso:</b> 21 Catalyst C9300 PoE+ (el IDF 10B lleva UPOE de 60 W para los AP Wi-Fi 6E del roof-top), cada uno con 2 enlaces de 10 Gb/s en EtherChannel, sin puertos bloqueados por STP.</li>
         <li><b>Servidores:</b> clúster de virtualización de 2 nodos, NVR de 48 TB útiles, NAS de respaldo y controlador inalámbrico Catalyst 9800-L.</li>
       </ul>
+      </>
     ),
     extra: (
       <>
@@ -119,7 +123,7 @@ const services: Svc[] = [
     simple: "Ubicamos los puntos de acceso para cubrir cada área: una red segura para el personal y otra para visitantes, que entran desde una página de bienvenida.",
     benefits: ["Todos los puntos se administran desde un solo controlador.", "La red de invitados está separada de la red de la empresa."],
     desc: 'Controlador centralizado, SSID corporativo (WPA3-Enterprise) e invitados (portal cautivo).',
-    brisas: 'Controlador Catalyst 9800-L, 4 AP interiores (lobby y conferencias) y 6 AP exteriores Wi-Fi 6E en el roof-top, más 2 radioenlaces punto a punto de respaldo. Opcional para el cliente: 1 AP de techo por oficina (40 salidas extra cotizadas aparte).',
+    brisas: <><p className="mb-2 italic">Especificación de referencia: en esta oferta, los equipos activos los suministra el cliente.</p>Controlador Catalyst 9800-L, 4 AP interiores (lobby y conferencias) y 6 AP exteriores Wi-Fi 6E en el roof-top, más 2 radioenlaces punto a punto de respaldo. Opcional para el cliente: 1 AP de techo por oficina (40 salidas extra cotizadas aparte).</>,
   },
   {
     id: 'internet', nav: 'Internet', title: "Internet que no se cae", tech: "Conexión redundante con dos proveedores", icon: Globe,
@@ -143,6 +147,7 @@ const services: Svc[] = [
     simple: "Cámaras, teléfonos y puntos Wi-Fi reciben la electricidad por el mismo cable de red, sin enchufes extra. Baterías de respaldo (UPS) mantienen la red encendida durante los cortes de luz.",
     benefits: ["Menos tomacorrientes y menos obra eléctrica.", "La red sigue funcionando durante un corte de luz."],
     desc: 'Presupuesto de potencia PoE y UPS dimensionados por cuarto.',
+    brisas: <><p className="mb-2 italic">Especificación de referencia: en esta oferta, los equipos activos los suministra el cliente.</p>Presupuesto PoE de ≈ 1.7 kW en total. UPS: 20 de 1.5 kVA (IDF), 1 de 3 kVA (red activa MDF) y 1 de 6 kVA (servidores).</>,
     extra: <div className="mt-4"><PoeChart /></div>,
   },
   {
@@ -164,6 +169,7 @@ const services: Svc[] = [
     simple: "Monitoreamos la red con alertas automáticas para actuar antes de que un problema afecte a los usuarios. Hacemos mantenimiento preventivo y te atendemos a distancia o en sitio.",
     benefits: ["Alertas por caídas de enlace, temperatura o consumo eléctrico.", "Respaldo diario de la configuración de los equipos."],
     desc: 'Mantenimiento preventivo y correctivo, monitoreo con Zabbix o LibreNMS (alarmas por caída de enlace, consumo PoE y temperatura), respaldo diario de configuraciones, VPN SSL/IPsec con doble factor para soporte remoto y procedimiento de actualización de registros tras cada movimiento o cambio.',
+    extra: <SupportDetail />,
   },
 ]
 

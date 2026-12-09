@@ -17,7 +17,7 @@ export const objectives: [string, string][] = [
 export const team = [
   { name: 'Sebastian Olivera', role: 'Gerencia General', initials: 'SO', resp: 'Dirección del proyecto, relación con el cliente, cronograma y recursos, propuesta económica' },
   { name: 'Alexis Arauz', role: 'Diseño de Redes', initials: 'AA', resp: 'Diseño físico y lógico, VLAN y direccionamiento, memoria descriptiva y matriz normativa' },
-  { name: 'Ricardo Villarreal', role: 'Instalación Técnica', initials: 'RV', resp: 'Tendido, canalizaciones, terminación Cat 6A y fibra OM4, puesta a tierra, etiquetado' },
+  { name: 'Ricardo Villarreal', role: 'Instalación Técnica', initials: 'RV', resp: 'Supervisión de cuadrillas, recepción de canalizaciones, terminación Cat 6A y fibra OM4, puesta a tierra, etiquetado y seguridad en obra' },
   { name: 'Kenneth Zhong', role: 'Soporte Técnico', initials: 'KZ', resp: 'Certificación, monitoreo, mantenimiento preventivo y correctivo, soporte post-instalación' },
 ]
 

@@ -106,7 +106,7 @@ export const labelExamples = ['05A-A12', '00M/05A-R2', '00M/05A-R2.03', 'TGB-05A
 export const proposalIncludes = [
   'Memoria descriptiva con normas citadas',
   'Planos y láminas',
-  'Cronograma con ruta crítica (4 cuadrillas de 3 técnicos, ≈ 14 puntos por día)',
+  'Cronograma con ruta crítica (3 cuadrillas de 3 técnicos, ≈ 14 puntos por día)',
   'Desglose económico por partida',
   'Plan de certificación',
   'Garantía de 25 años y SLA de soporte',
